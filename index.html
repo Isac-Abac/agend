@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de Contactos GT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape--one" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape--two" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="app__header">
+      <div class="hero-text">
+        <span class="pill">Agenda inteligente</span>
+        <h1>Agenda de Contactos de Guatemala</h1>
+        <p>Registra, modifica y elimina contactos con datos completos y controlados.</p>
+      </div>
+      <div class="header-actions">
+        <div class="counter" id="contactCounter">0 contactos</div>
+        <button id="themeToggle" class="btn btn--secondary" type="button" aria-label="Cambiar tema">
+          Cambiar a modo oscuro
+        </button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2 id="formTitle">Registrar contacto</h2>
+
+      <!--
+        Formulario principal con 10 campos por contacto.
+        El país se fija internamente en Guatemala desde JavaScript.
+      -->
+      <form id="contactForm" class="form-grid">
+        <input type="hidden" id="contactId" />
+
+        <label>
+          Nombres
+          <input id="nombres" name="nombres" type="text" required maxlength="60" />
+        </label>
+
+        <label>
+          Apellidos
+          <input id="apellidos" name="apellidos" type="text" required maxlength="60" />
+        </label>
+
+        <label>
+          Teléfono
+          <input id="telefono" name="telefono" type="tel" required pattern="[0-9]{8}" placeholder="8 dígitos" />
+        </label>
+
+        <label>
+          Correo
+          <input id="correo" name="correo" type="email" required maxlength="100" />
+        </label>
+
+        <label>
+          Dirección
+          <input id="direccion" name="direccion" type="text" required maxlength="120" />
+        </label>
+
+        <label>
+          Municipio
+          <input id="municipio" name="municipio" type="text" required maxlength="60" />
+        </label>
+
+        <label>
+          Departamento
+          <select id="departamento" name="departamento" required>
+            <option value="">Seleccione...</option>
+            <option>Alta Verapaz</option>
+            <option>Baja Verapaz</option>
+            <option>Chimaltenango</option>
+            <option>Chiquimula</option>
+            <option>El Progreso</option>
+            <option>Escuintla</option>
+            <option>Guatemala</option>
+            <option>Huehuetenango</option>
+            <option>Izabal</option>
+            <option>Jalapa</option>
+            <option>Jutiapa</option>
+            <option>Petén</option>
+            <option>Quetzaltenango</option>
+            <option>Quiché</option>
+            <option>Retalhuleu</option>
+            <option>Sacatepéquez</option>
+            <option>San Marcos</option>
+            <option>Santa Rosa</option>
+            <option>Sololá</option>
+            <option>Suchitepéquez</option>
+            <option>Totonicapán</option>
+            <option>Zacapa</option>
+          </select>
+        </label>
+
+        <label>
+          DPI
+          <input id="dpi" name="dpi" type="text" required pattern="[0-9]{13}" placeholder="13 dígitos" />
+        </label>
+
+        <label>
+          Fecha de nacimiento
+          <input id="fechaNacimiento" name="fechaNacimiento" type="date" required />
+        </label>
+
+        <label>
+          Categoría
+          <select id="categoria" name="categoria" required>
+            <option value="">Seleccione...</option>
+            <option>Familia</option>
+            <option>Trabajo</option>
+            <option>Amistad</option>
+            <option>Estudio</option>
+            <option>Otro</option>
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary" id="saveBtn">Guardar contacto</button>
+          <button type="button" class="btn btn--ghost" id="cancelEditBtn" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel panel--list">
+      <h2>Listado de contactos</h2>
+      <div id="contactList" class="contact-list"></div>
+    </section>
+  </main>
+
+  <!-- Librería para modales y alertas modernas. -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js"></script>
+</body>
+</html>
