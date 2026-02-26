@@ -11,6 +11,9 @@ const cancelEditBtn = document.getElementById("cancelEditBtn");
 const themeToggle = document.getElementById("themeToggle");
 const contactIdInput = document.getElementById("contactId");
 const contactCounter = document.getElementById("contactCounter");
+const telefonoInput = document.getElementById("telefono");
+const dpiInput = document.getElementById("dpi");
+const fechaNacimientoInput = document.getElementById("fechaNacimiento");
 
 // Estado principal en memoria de la agenda.
 let contacts = loadContacts();
@@ -25,18 +28,72 @@ const requiredElements = [
   cancelEditBtn,
   themeToggle,
   contactIdInput,
-  contactCounter
+  contactCounter,
+  telefonoInput,
+  dpiInput,
+  fechaNacimientoInput
 ];
 
 if (requiredElements.some((element) => !element)) {
   console.error("No se pudieron cargar todos los elementos necesarios de la interfaz.");
 } else {
+  configureInputRules();
   initializeTheme();
   renderContacts();
 
   form.addEventListener("submit", handleSubmit);
   cancelEditBtn.addEventListener("click", resetForm);
   themeToggle.addEventListener("click", toggleTheme);
+}
+
+/**
+ * Obtiene la fecha local de hoy en formato YYYY-MM-DD para usar en inputs date.
+ */
+function getTodayIsoDate() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Configura restricciones para evitar errores de captura:
+ * - Fecha de nacimiento no puede ser posterior a hoy.
+ * - Teléfono y DPI solo aceptan dígitos (teclado y pegado).
+ */
+function configureInputRules() {
+  fechaNacimientoInput.max = getTodayIsoDate();
+  enforceNumericInput(telefonoInput, 8);
+  enforceNumericInput(dpiInput, 13);
+}
+
+/**
+ * Fuerza un campo a solo números y respeta longitud máxima.
+ * Se bloquean teclas no numéricas y también se limpia texto pegado.
+ */
+function enforceNumericInput(input, maxLength) {
+  const allowedKeys = new Set([
+    "Backspace",
+    "Delete",
+    "Tab",
+    "ArrowLeft",
+    "ArrowRight",
+    "Home",
+    "End"
+  ]);
+
+  input.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (allowedKeys.has(event.key)) return;
+    if (!/^\d$/.test(event.key)) {
+      event.preventDefault();
+    }
+  });
+
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/\D/g, "").slice(0, maxLength);
+  });
 }
 
 /**
@@ -107,6 +164,13 @@ function validateContactData(contact) {
   const dpiOk = /^\d{13}$/.test(contact.dpi);
   if (!dpiOk) {
     showAlert("warning", "DPI inválido", "El DPI debe contener exactamente 13 dígitos.");
+    return false;
+  }
+
+  // Regla solicitada: no se permite fecha de nacimiento posterior al día actual.
+  const today = getTodayIsoDate();
+  if (contact.fechaNacimiento > today) {
+    showAlert("warning", "Fecha inválida", "La fecha de nacimiento no puede ser posterior al día actual.");
     return false;
   }
 
